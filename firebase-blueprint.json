@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Trusted administrator privilege record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Publicly isolated non-PII student profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["STUDENT", "ADMIN"] },
+        "subscriptionTier": { "type": "string", "enum": ["FREE", "PREMIUM"] },
+        "subscriptionStatus": { "type": "string", "enum": ["INACTIVE", "ACTIVE", "CANCELED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "subscriptionTier", "subscriptionStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing user email address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "CourseEnrollment": {
+      "title": "CourseEnrollment",
+      "description": "Student enrollment record for an academy course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseSlug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "courseSlug", "enrolledAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Completed lesson record inside a student course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseSlug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseSlug", "lessonId", "completedAt"]
+    },
+    "FavoriteComposer": {
+      "title": "FavoriteComposer",
+      "description": "Student saved favorite composer reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "composerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "composerId", "createdAt"]
+    },
+    "SavedArticle": {
+      "title": "SavedArticle",
+      "description": "Student saved editorial essay reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "articleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "articleId", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded student assessment score.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "score": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "topic", "score", "total", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Digital publication order belonging to a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "amountCents": { "type": "number" },
+        "currency": { "type": "string", "enum": ["BRL", "USD", "EUR"] },
+        "status": { "type": "string", "enum": ["PENDING", "PAID", "CANCELED"] },
+        "stripeSessionId": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productTitle", "amountCents", "currency", "status", "stripeSessionId", "createdAt", "updatedAt"]
+    },
+    "CatalogSettings": {
+      "title": "CatalogSettings",
+      "description": "Global academy pricing, currency, and AdSense settings.",
+      "type": "object",
+      "properties": {
+        "premiumMonthlyPriceCents": { "type": "number" },
+        "premiumAnnualPriceCents": { "type": "number" },
+        "currency": { "type": "string", "enum": ["BRL", "USD", "EUR"] },
+        "adsenseEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["currency", "adsenseEnabled", "updatedAt"]
+    },
+    "ProductConfig": {
+      "title": "ProductConfig",
+      "description": "Admin-managed pricing and availability for a digital publication.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "priceCents": { "type": "number" },
+        "currency": { "type": "string", "enum": ["BRL", "USD", "EUR"] },
+        "active": { "type": "boolean" },
+        "isPremiumFree": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "currency", "active", "isPremiumFree", "updatedAt"]
+    },
+    "CustomArticle": {
+      "title": "CustomArticle",
+      "description": "Editorial essay published via the Admin CMS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tags": { "type": "array" },
+        "excerpt": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 50000 },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "category", "tags", "excerpt", "content", "published", "featured", "createdAt", "updatedAt"]
+    },
+    "CustomComposer": {
+      "title": "CustomComposer",
+      "description": "Composer monograph added via Admin CMS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "birthYear": { "type": "number" },
+        "deathYear": { "type": "number" },
+        "nationality": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "periodSlug": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "biography": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "birthYear", "nationality", "periodSlug", "biography", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "User inquiry submitted through the Contact page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Administrator role lookup registry."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and subscription status (non-PII)."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII subcollection storing student email."
+    },
+    "/users/{uid}/enrollments/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseEnrollment" },
+      "description": "Enrolled courses for the user."
+    },
+    "/users/{uid}/lessonProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Completed lessons for the user."
+    },
+    "/users/{uid}/favoriteComposers/{composerId}": {
+      "schema": { "$ref": "#/entities/FavoriteComposer" },
+      "description": "Favorited composers for the user."
+    },
+    "/users/{uid}/savedArticles/{articleId}": {
+      "schema": { "$ref": "#/entities/SavedArticle" },
+      "description": "Saved editorial articles for the user."
+    },
+    "/users/{uid}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Quiz and ear training attempts."
+    },
+    "/users/{uid}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Digital product order records for the user."
+    },
+    "/catalogOverrides/{docId}": {
+      "schema": { "$ref": "#/entities/CatalogSettings" },
+      "description": "Publicly readable academy pricing settings managed by admins."
+    },
+    "/productConfigs/{productId}": {
+      "schema": { "$ref": "#/entities/ProductConfig" },
+      "description": "Digital product pricing and availability configurations."
+    },
+    "/customArticles/{slug}": {
+      "schema": { "$ref": "#/entities/CustomArticle" },
+      "description": "Editorial essays published through the Admin CMS."
+    },
+    "/customComposers/{slug}": {
+      "schema": { "$ref": "#/entities/CustomComposer" },
+      "description": "Composer monographs added through the Admin CMS."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Verified user inquiries submitted via the academy contact form."
+    }
+  }
+}

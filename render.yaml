@@ -1,0 +1,24 @@
+# Render Blueprint — CLASSICAL MUSIC ACADEMY
+# Permite publicar no plano gratuito do Render (sem cartão) direto do GitHub:
+# No painel do Render: New -> Blueprint -> selecione o repositório -> Apply.
+
+services:
+  - type: web
+    name: classical-music-academy
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: EMAIL_FROM
+        value: academy@classicalmusicacademy.org
+      # Variáveis opcionais (adicione depois na aba Environment do Render quando precisar):
+      # - APP_URL (URL final gerada pelo Render ou domínio próprio, ex.: https://sua-academia.onrender.com)
+      # - STRIPE_SECRET_KEY (chave secreta da Stripe para cobranças reais)
+      # - STRIPE_WEBHOOK_SECRET (segredo do webhook apontando para SUA_URL/api/stripe/webhook)
+      # - RESEND_API_KEY (chave da Resend para e-mails automáticos)

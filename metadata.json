@@ -1,0 +1,6 @@
+{
+  "name": "CLASSICAL MUSIC ACADEMY",
+  "description": "Conservatório digital internacional de educação em música clássica, arquivo de compositores, teoria musical, orquestração, estudo de partituras e apreciação estruturada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
